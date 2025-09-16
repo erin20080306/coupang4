@@ -1,0 +1,18 @@
+{
+"name": "cloud-run-static-site",
+"version": "1.2.0",
+"private": true,
+"type": "module",
+"description": "Static HTML/JS on Cloud Run with Express, compression, helmet, CORS, SPA fallback and /ping",
+"engines": { "node": ">=18" },
+"scripts": {
+"start": "node server.js",
+"dev": "NODE_ENV=development node server.js"
+},
+"dependencies": {
+"compression": "^1.7.4",
+"cors": "^2.8.5",
+"express": "^4.19.2",
+"helmet": "^7.1.0"
+}
+}

@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Cloud Run Static Site</title>
+<style>
+body { font-family: system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Noto Sans"; margin: 0; line-height: 1.5; }
+header { padding: 16px; background: #111; color: #fff; }
+main { padding: 24px; max-width: 920px; margin: 0 auto; }
+.card { border: 1px solid #eee; border-radius: 8px; padding: 16px; margin: 16px 0; }
+button { padding: 10px 14px; border: none; border-radius: 8px; background: #2563eb; color: #fff; font-weight: 600; cursor: pointer; }
+</style>
+</head>
+<body>
+<header><h1>Cloud Run Static Site (HTML + JS)</h1></header>
+<main>
+<div class="card">
+<p>This is a minimal frontend deployed on Cloud Run.</p>
+<button id="ping">Call /ping</button>
+<pre id="out"></pre>
+</div>
+</main>
+<script>
+document.getElementById('ping').onclick = async () => {
+const el = document.getElementById('out');
+el.textContent = 'Calling /ping ...';
+const res = await fetch('/ping', { cache: 'no-store' });
+const j = await res.json().catch(()=>({}));
+el.textContent = res.status + ' ' + JSON.stringify(j);
+};
+</script>
+</body>
+</html>
